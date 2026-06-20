@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FocusFlow - A premium, modern, glassmorphic TODO application to keep you productive and organized.">
+    <title>FocusFlow // Modern Todo App</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="app-container">
+        <div class="todo-card">
+            <!-- App Header -->
+            <header class="todo-header">
+                <div class="header-title-wrapper">
+                    <h1>FocusFlow</h1>
+                    <p class="subtitle">Stay organized, stay focused</p>
+                </div>
+                <div class="date-display" id="date-display">
+                    Saturday, June 20
+                </div>
+            </header>
+
+            <!-- Task Input Section -->
+            <section class="input-section">
+                <form id="todo-form" autocomplete="off">
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="todo-input" 
+                            placeholder="Add a new task..." 
+                            required 
+                            maxlength="100"
+                            aria-label="New task input"
+                        >
+                        <button type="submit" id="add-btn" aria-label="Add task">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Filter Controls -->
+            <nav class="filter-nav" aria-label="Task filters">
+                <button class="filter-btn active" data-filter="all" id="filter-all">
+                    <span>All</span>
+                    <span class="count-badge" id="count-all">0</span>
+                </button>
+                <button class="filter-btn" data-filter="active" id="filter-active">
+                    <span>Active</span>
+                    <span class="count-badge" id="count-active">0</span>
+                </button>
+                <button class="filter-btn" data-filter="completed" id="filter-completed">
+                    <span>Completed</span>
+                    <span class="count-badge" id="count-completed">0</span>
+                </button>
+            </nav>
+
+            <!-- Task List Area -->
+            <section class="list-section">
+                <ul id="todo-list" class="todo-list" aria-live="polite">
+                    <!-- Dynamic tasks will be injected here by script.js -->
+                </ul>
+                
+                <!-- Empty State -->
+                <div id="empty-state" class="empty-state">
+                    <div class="empty-icon-wrapper">
+                        <i class="fa-regular fa-clipboard"></i>
+                    </div>
+                    <p>No tasks yet. Add one to get started!</p>
+                </div>
+            </section>
+
+            <!-- App Footer Info -->
+            <footer class="todo-footer">
+                <span class="items-left" id="items-left">0 items remaining</span>
+                <button class="clear-btn" id="clear-completed" aria-label="Clear completed tasks">
+                    <i class="fa-solid fa-trash-sweep"></i> Clear Completed
+                </button>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Script file -->
+    <script src="script.js"></script>
+</body>
+</html>
